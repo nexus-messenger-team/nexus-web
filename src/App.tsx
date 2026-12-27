@@ -15,6 +15,7 @@ import {
   users as demoUsers,
 } from './data/mock';
 import type { Attachment, Chat, User, ReactionKind, Voice } from './types';
+import type { Profile } from './api/client';
 import styles from './App.module.css';
 
 function readChatIds(favoriteChatsKey: string): Set<string> {
@@ -36,18 +37,20 @@ function directChat(person: User): Chat {
 }
 
 interface AppProps {
-  email?: string;
+  profile?: Profile;
   onLogout?: () => Promise<void>;
   theme: 'light' | 'dark';
   onToggleTheme: () => void;
 }
 
-export function App({ email, onLogout, theme, onToggleTheme }: AppProps) {
+export function App({ profile, onLogout, theme, onToggleTheme }: AppProps) {
+  const email = profile?.email;
   const scope = email ? 'account:' + email : 'demo';
   const favoriteChatsKey = email ? 'nexus.favoriteChats:' + scope : 'nexus.favoriteChats';
   const currentUserId = email ? 'self' : demoId;
-  const users = email ? [...demoUsers, {
-    id: currentUserId, name: email, initials: email.slice(0, 2).toUpperCase(),
+  const users = profile ? [...demoUsers, {
+    id: currentUserId, name: `${profile.first_name} ${profile.last_name}`,
+    initials: (Array.from(profile.first_name)[0] + Array.from(profile.last_name)[0]).toUpperCase(),
     color: 'var(--color-brand)', online: true,
   }] : demoUsers;
   const [details, setDetails] = useState(false);

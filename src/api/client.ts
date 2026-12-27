@@ -82,10 +82,33 @@ export async function login(credentials: Credentials) {
   if (!result?.access_token || result.token_type !== 'Bearer' || !(expiresAt > Date.now())) {
     throw new Error('Invalid login response');
   }
-  return { token: result.access_token, expiresAt, email: credentials.email.toLowerCase() };
+  return { token: result.access_token, expiresAt };
 }
 
 export type Session = Awaited<ReturnType<typeof login>>;
+
+export interface Profile {
+  id: string;
+  first_name: string;
+  last_name: string;
+  email: string;
+  username: string;
+}
+
+export async function getProfile(token: string, signal?: AbortSignal): Promise<Profile> {
+  const timeout = AbortSignal.timeout(15000);
+  const profile = await request<Profile>('/api/v1/me', {
+    headers: { Authorization: 'Bearer ' + token },
+    redirect: 'error',
+    cache: 'no-store',
+    signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
+  });
+  if (!profile || ![profile.id, profile.first_name, profile.last_name, profile.email, profile.username]
+    .every(value => typeof value === 'string' && value.trim() !== '')) {
+    throw new Error('Invalid profile response');
+  }
+  return profile;
+}
 
 export async function logout(token: string) {
   try {

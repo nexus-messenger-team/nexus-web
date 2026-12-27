@@ -44,7 +44,7 @@ export function Account({ name, children, onLogout, theme, onToggleTheme }: Prop
         {theme === 'dark' ? <IconSun /> : <IconMoon />}
         {theme === 'dark' ? 'Светлая тема' : 'Тёмная тема'}
       </button>
-      <p>{onLogout ? 'После обновления страницы потребуется снова войти.' : 'Войдите или создайте аккаунт в Nexus.'} Чаты хранятся только в этом браузере.</p>
+      <p>{onLogout ? 'Сессия сохраняется при обновлении страницы до выхода или истечения срока действия.' : 'Войдите или создайте аккаунт в Nexus.'} Чаты хранятся только в этом браузере.</p>
       {error && <p role="alert">{error}</p>}
       {onLogout ?
         <button className={styles.action} disabled={busy} onClick={signOut}>{busy ? 'Завершаем сеанс…' : 'Выйти из аккаунта'}</button> :
