@@ -1,0 +1,36 @@
+.list {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  width: 100%;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(17px, 1.55vw, 25px);
+  padding: clamp(16px, 2vw, 28px) var(--chat-gutter) 16px;
+  overscroll-behavior-y: contain;
+}
+
+.list > * {
+  flex-shrink: 0;
+}
+
+.day {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 0;
+  padding-bottom: 6px;
+  color: var(--color-muted);
+  font-size: var(--text-xs);
+  font-weight: 650;
+}
+
+.empty {
+  margin: auto;
+  color: var(--color-muted);
+  text-align: center;
+}
+
+.day::before, .day::after { content:''; flex:1; height:1px; background:var(--color-border); }

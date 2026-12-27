@@ -1,0 +1,74 @@
+:root {
+  --font-body: -apple-system, BlinkMacSystemFont, 'Inter Variable', 'Segoe UI', Roboto, sans-serif;
+  --font-heading: var(--font-body);
+  --text-xs: .75rem;
+  --text-sm: clamp(.8125rem, .76rem + .1vw, .875rem);
+  --text-body: .9375rem;
+  --text-title: clamp(1rem, .9rem + .16vw, 1.125rem);
+  --text-section: clamp(1.0625rem, .95rem + .2vw, 1.25rem);
+
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --pane-radius: clamp(14px, 1.2vw, 18px);
+  --sidebar-width: clamp(392px, 31vw, 468px);
+  --header-height: clamp(70px, 5vw, 80px);
+  --color-brand: #496cdc;
+  --color-online: #36a571;
+}
+
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+  --workspace-bg: #eff2f8;
+  --color-sidebar: #fff;
+  --sidebar-surface: #f3f5fa;
+  --sidebar-hover: #f4f6fc;
+  --sidebar-selected: #e8eeff;
+  --color-canvas: #ffffff;
+  --color-bg: #ffffff;
+  --color-surface: #f4f6fb;
+  --color-hover: #edf1f5;
+  --color-selected: #e8eeff;
+  --color-text: #1c2438;
+  --color-text-secondary: #424e68;
+  --color-muted: #616e86;
+  --color-border: #e5e9f2;
+  --color-border-strong: #cdd5e6;
+  --color-accent: #496cdc;
+  --color-accent-strong: #3453b8;
+  --color-accent-soft: #edf1ff;
+  --color-accent-action: #496cdc;
+  --color-accent-action-hover: #3859c2;
+  --avatar-tint: 18%;
+  --color-wave-idle: #a9b5c1;
+  --color-file: #b43c35;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --workspace-bg: #1c1c1c;
+  --color-sidebar: var(--color-canvas);
+  --sidebar-surface: #343434;
+  --sidebar-hover: #303030;
+  --sidebar-selected: #404040;
+  --color-canvas: #282828;
+  --color-bg: #2b2b2b;
+  --color-surface: #353535;
+  --color-hover: #3b3b3b;
+  --color-selected: #444444;
+  --color-text: #f1f1ef;
+  --color-text-secondary: #d0d0cd;
+  --color-muted: #afafad;
+  --color-border: #414141;
+  --color-border-strong: #505050;
+  --color-accent: #9cb4ff;
+  --color-accent-strong: #c7d4ff;
+  --color-accent-soft: #303952;
+  --color-accent-action: #496cdc;
+  --color-accent-action-hover: #5376e6;
+  --avatar-tint: 33%;
+  --color-wave-idle: #787878;
+  --color-file: #ff9d96;
+}

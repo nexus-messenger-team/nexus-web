@@ -1,0 +1,91 @@
+.composer { flex: none; min-width: 0; padding: 10px var(--chat-gutter) 14px; }
+.field {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  padding: 7px 8px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 22px;
+  box-shadow: 0 3px 14px #223a730a;
+}
+.field:not(:has(.attach)) { padding-left: 16px; }
+.field:focus-within { border-color: var(--color-accent); box-shadow: 0 0 0 3px var(--color-accent-soft); }
+.field:has(:global([aria-label="Запись голосового"])) :is(.input, .emoji, .attach) { display: none; }
+.field > small[role="alert"] { color: var(--color-file); align-self: center; max-width: 45%; }
+.input {
+  flex: 1; min-width: 0; min-height: 40px; max-height: 160px;
+  border: 0; outline: 0; background: transparent; resize: none; line-height: 22px; padding: 9px 0;
+}
+.input:focus { outline: none; caret-color: var(--color-accent); }
+.input::placeholder { color: var(--color-muted); }
+.send, .emojiToggle, .field > button[type="button"] {
+  display: grid; place-items: center; flex: none; width: 40px; height: 40px; border: 0;
+  border-radius: 50%;
+}
+.field > .attach, .emojiToggle { background: transparent; color: var(--color-muted); }
+.field > .attach:hover, .emojiToggle:hover, .emojiToggle[aria-expanded=true] { color: var(--color-accent); background: var(--color-accent-soft); }
+.send, .field > button[type="button"]:not(.attach) { background: var(--color-accent-action); color: white; }
+.send:enabled:hover, .field > button[type="button"]:not(.attach):hover { background: var(--color-accent-action-hover); }
+.send:disabled { background: var(--color-surface); color: var(--color-muted); cursor: default; }
+.picker {
+  position: absolute;
+  z-index: 3;
+  bottom: calc(100% + 10px);
+  right: 0;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 2px;
+  width: min(100%, 286px);
+  max-height: 40dvh;
+  padding: 10px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  background: var(--color-bg);
+  box-shadow: 0 12px 36px #15285724, 0 2px 6px #1528570d;
+}
+.picker button {
+  display: grid;
+  place-items: center;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 11px;
+  background: transparent;
+  font-size: 22px;
+  line-height: 1;
+}
+.picker button:hover, .picker button:focus-visible { background: var(--color-accent-soft); outline-offset: -2px; }
+@media (prefers-reduced-motion: no-preference) {
+  .picker { animation: open .14s ease-out; transform-origin: bottom right; }
+  @keyframes open { from { opacity: 0; transform: translateY(4px) scale(.98); } }
+}
+.hint { display: flex; justify-content: end; gap: 16px; font-size: var(--text-xs); margin: 7px 4px 0; color: var(--color-muted); }
+:global([data-panel=true]) .hint { display: none; }
+@media (max-width: 767px) {
+  .hint { display: none; }
+  .input { font-size: 16px; }
+  .composer { padding-bottom: max(12px, env(safe-area-inset-bottom)); }
+  .field {
+    gap: 1px;
+    padding: 5px;
+    border-radius: 27px;
+    background: color-mix(in srgb, var(--color-bg) 80%, transparent);
+    box-shadow: 0 4px 16px #1324520e;
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+  }
+  .send, .emojiToggle, .field > button[type="button"] { height: 44px; width: 44px; }
+  .input { padding-block: 11px; }
+  .picker button { min-height: 44px; }
+}
+.context, .context button { color: var(--color-muted); }
+.context { display: flex; gap: 8px; align-items: center; padding: 4px 8px 8px; font-size: var(--text-sm); }
+.context > div { flex: 1; min-width: 0; padding-left: 10px; border-left: 2px solid var(--color-accent); }
+.context strong { display: block; color: var(--color-accent); font-size: var(--text-xs); }
+.context span { display: block; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+.context button { border: none; background: transparent; font-size: 20px; }
+

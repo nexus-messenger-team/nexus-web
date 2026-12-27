@@ -1,0 +1,75 @@
+.profile {
+  display: grid;
+  padding: 4px;
+  margin-top: auto;
+  justify-items: center;
+  font-size: 10px;
+  font-weight: 650;
+  gap: 5px;
+  color: var(--color-muted);
+  border: 0;
+  background: transparent;
+  border-radius: 14px;
+}
+.profile:hover { box-shadow: 0 0 0 2px var(--color-accent); }
+.dialog {
+  background: var(--color-bg);
+  border: none;
+  border-radius: 24px;
+  width: min(390px, 94vw);
+  color: var(--color-text);
+  padding: 26px;
+  box-shadow: 0 15px 70px #080f4030;
+}
+.dialog::backdrop { background: #070a2460; backdrop-filter: blur(5px); }
+.dialog header { font-size: 22px; font-weight: 800; letter-spacing: -.03em; display: flex; justify-content: space-between; align-items: center; }
+.dialog header button {
+  width: 34px;
+  height: 34px;
+  color: var(--color-muted);
+  font-size: 22px;
+  background: var(--color-surface);
+  border: 0;
+  border-radius: 50%;
+}
+.dialog h2 { font-size: 19px; margin: 0 0 4px; overflow-wrap: anywhere; letter-spacing: -.03em; }
+.dialog p { margin: 0 0 24px; color: var(--color-muted); font-size: 14px; line-height: 1.6; }
+.dialog p[role="alert"] { color: var(--color-file); }
+.dialog a, .action {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: 12px;
+  font-size: 15px;
+  text-align: center;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 13px;
+  color: var(--color-accent);
+}
+.dialog .action { background: var(--color-accent-action); color: white; }
+.dialog .action:hover { background: var(--color-accent-action-hover); }
+.dialog a + a { margin-top: 6px; }
+.dialog a + a:hover, .dialog header button:hover { background: var(--color-hover); }
+
+.cover {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: linear-gradient(90deg, #0d184999, #0d184956), url(../assets/campus.jpg) center 46% / cover;
+  border-radius: 18px;
+  color: #fff;
+  padding: 22px 14px;
+  margin-block: 20px;
+}
+.cover > span { width: 58px; height: 58px; border-radius: 17px; box-shadow: 0 0 0 2px #ffffff80; }
+.cover > div { min-width: 0; font-size: 13px; font-weight: 600; }
+.theme {
+  display: flex; width: 100%; gap: 10px; align-items: center; padding: 13px; font-weight: 650;
+  font-size: 14px; border-radius: 13px; border: 0; background: var(--color-surface); margin-bottom: 18px;
+}
+.theme:hover { background:var(--color-hover); }
+@media (max-width: 767px) {
+  .profile { margin: 0; flex: 1; gap: 3px; border-radius: 28px; }
+  .profile > span:first-child { width: 25px; height: 25px; border-radius: 8px; font-size: 11px; }
+}
